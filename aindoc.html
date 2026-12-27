@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AintDoc — mémoire et preuve des promesses faites sur WhatsApp. Prototype non bancaire, données locales uniquement.">
+<title>AintDoc — Ton bureau WhatsApp de preuves et d’actions</title>
+<link rel="stylesheet" href="./aindoc.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="./index.html" aria-label="Retour AXON RELAIS">
+    <span class="logo">A</span>
+    <span>AintDoc<small>AXON RELAIS · Phase 1</small></span>
+  </a>
+  <a class="back" href="./index.html">← Retour AXON RELAIS</a>
+</header>
+<section class="hero">
+  <div>
+    <div class="pill"><span class="dot"></span> Prototype local · non bancaire · aucun argent détenu</div>
+    <h1>Ce qui entre sur WhatsApp<br><em>devient une preuve et une action.</em></h1>
+    <p class="lead">AintDoc transforme une commande, une promesse de paiement ou une facture en fiche datée. Le soir vous racontez; le matin vous recevez trois actions. Rien n’est envoyé à un serveur.</p>
+  </div>
+  <aside class="card warn" aria-label="Limite importante">
+    <h3>Règle d’honnêteté</h3>
+    <p class="small">AintDoc ne vérifie aucun compte, ne reçoit aucun paiement et ne promet pas qu’un client paiera. Il organise ce que vous avez <strong>déclaré</strong>, ce qui est <strong>prouvé</strong> et ce qui <strong>manque</strong>.</p>
+  </aside>
+</section>
+
+<nav class="tabs" aria-label="Fonctions AintDoc">
+  <button class="tab active" data-view="preuve">Preuve · soir</button>
+  <button class="tab" data-view="matin">Actions · matin</button>
+  <button class="tab" data-view="facture">Facture</button>
+  <button class="tab" data-view="dossier">Dossier</button>
+  <button class="tab" data-view="achat">Demande d’achat</button>
+  <button class="tab" data-view="registre">Registre</button>
+</nav>
+
+<main>
+<section id="view-preuve" class="view active">
+  <div class="grid2">
+    <div class="card">
+      <h2>Rituel du soir</h2>
+      <p class="muted">Ajoutez ce qui est entré aujourd’hui. Un vocal ou une photo? Recopiez les faits ici; le fichier photo n’est pas envoyé.</p>
+      <form id="entryForm" class="stack" style="margin-top:14px">
+        <div class="grid2">
+          <div class="field"><label for="eType">Type</label><select id="eType"><option value="commande">Commande</option><option value="promesse">Promesse de paiement</option><option value="facture">Facture</option><option value="document">Document</option></select></div>
+          <div class="field"><label for="eParty">Qui? (client / fournisseur)</label><input id="eParty" required maxlength="120" placeholder="Ex. Atelier Kossi"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="eAmount">Montant</label><input id="eAmount" inputmode="decimal" placeholder="Ex. 150000"></div>
+          <div class="field"><label for="eCurrency">Devise</label><select id="eCurrency"><option>FCFA</option><option>EUR</option><option>USD</option><option>XOF</option></select></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="eDue">Échéance</label><input id="eDue" type="date"></div>
+          <div class="field"><label for="eProof">Preuve disponible</label><input id="eProof" maxlength="180" placeholder="Ex. photo facture, vocal, bon signé"></div>
+        </div>
+        <div class="field"><label for="eMissing">Ce qui manque</label><input id="eMissing" maxlength="180" placeholder="Ex. numéro de facture, reçu, photo lisible"></div>
+        <div class="field"><label for="eNote">Note libre</label><textarea id="eNote" maxlength="600" placeholder="Ce que le client a dit, ce que vous avez promis, la prochaine étape."></textarea></div>
+        <button class="btn" type="submit">Ajouter à la fiche du jour</button>
+      </form>
+    </div>
+    <div class="card" aria-live="polite">
+      <h2>Fiche du jour</h2>
+      <p class="small" id="dayMeta">0 élément enregistré.</p>
+      <div class="cols" style="margin-top:12px">
+        <div class="col"><h4>Prouvé</h4><div id="colProof"></div></div>
+        <div class="col"><h4>Déclaré</h4><div id="colDeclared"></div></div>
+        <div class="col"><h4>Manquant</h4><div id="colMissing"></div></div>
+      </div>
+      <p class="small" style="margin-top:12px">La colonne « Prouvé » veut dire: un élément de preuve a été saisi. AintDoc ne garantit pas la validité juridique de cette preuve.</p>
+    </div>
+  </div>
+</section>
+
+<section id="view-matin" class="view">
+  <div class="grid2">
+    <div class="card">
+      <h2>Actions du matin</h2>
+      <p class="muted">Trois gestes maximum, calculés depuis votre registre local.</p>
+      <div id="morningActions" class="actions" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:12px"><button id="refreshMorning" class="btn alt" type="button">Recalculer</button></div>
+    </div>
+    <div class="card">
+      <h2>Message prêt à envoyer</h2>
+      <p class="muted">Choisissez une action, puis copiez le message dans WhatsApp. AintDoc n’envoie rien tout seul.</p>
+      <div class="field" style="margin-top:12px"><label for="msgSelect">Action</label><select id="msgSelect"></select></div>
+      <div class="copybox" id="msgBox" aria-live="polite"></div>
+      <div class="row"><button class="btn gold" id="copyMsg" type="button">Copier le message</button><span class="small">Aucun envoi automatique.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="view-facture" class="view">
+  <div class="grid2">
+    <div class="card">
+      <h2>Fiche facture</h2>
+      <p class="muted">Prépare une fiche claire à copier ou à recopier dans votre outil de facturation.</p>
+      <form id="invoiceForm" class="stack" style="margin-top:12px">
+        <div class="grid2"><div class="field"><label for="iNumber">Numéro</label><input id="iNumber" maxlength="40" placeholder="FAC-2026-001"></div><div class="field"><label for="iDate">Date</label><input id="iDate" type="date"></div></div>
+        <div class="field"><label for="iClient">Client</label><input id="iClient" required maxlength="120"></div>
+        <div class="grid2"><div class="field"><label for="iAmount">Montant</label><input id="iAmount" inputmode="decimal"></div><div class="field"><label for="iCur">Devise</label><select id="iCur"><option>FCFA</option><option>EUR</option><option>USD</option><option>XOF</option></select></div></div>
+        <div class="field"><label for="iDesc">Objet</label><textarea id="iDesc" maxlength="500" placeholder="Prestation ou marchandise"></textarea></div>
+        <button class="btn" type="submit">Générer la fiche facture</button>
+      </form>
+    </div>
+    <div class="card"><h2>Résultat</h2><div id="invoiceResult" class="copybox">La fiche apparaîtra ici.</div><div class="row"><button class="btn alt" id="copyInvoice" type="button">Copier</button></div></div>
+  </div>
+</section>
+
+<section id="view-dossier" class="view">
+  <div class="grid2">
+    <div class="card">
+      <h2>Dossier de financement</h2>
+      <p class="muted">Un checklist pour préparer un dossier, sans promesse d’accord.</p>
+      <form id="folderForm" class="stack" style="margin-top:12px">
+        <div class="field"><label for="dName">Nom du dossier</label><input id="dName" required maxlength="120" placeholder="Ex. Dossier atelier 2027"></div>
+        <div class="grid2"><div class="field"><label for="dAmount">Montant demandé</label><input id="dAmount" inputmode="decimal"></div><div class="field"><label for="dCur">Devise</label><select id="dCur"><option>FCFA</option><option>EUR</option><option>USD</option><option>XOF</option></select></div></div>
+        <div class="field"><label for="dDeadline">Date cible</label><input id="dDeadline" type="date"></div>
+        <div class="field"><label>Pièces réunies</label><div class="checks" id="dChecks"></div></div>
+        <button class="btn" type="submit">Enregistrer le dossier</button>
+      </form>
+    </div>
+    <div class="card"><h2>Avancement</h2><div class="progress"><span id="folderBar"></span></div><p id="folderSummary" class="muted" style="margin-top:10px">0 %</p><div id="folderResult" class="copybox">Aucun dossier enregistré.</div></div>
+  </div>
+</section>
+
+<section id="view-achat" class="view">
+  <div class="grid2">
+    <div class="card">
+      <h2>Demande d’achat</h2>
+      <p class="muted">Structurez un besoin avant de demander un prix. Le budget reste déclaratif.</p>
+      <form id="purchaseForm" class="stack" style="margin-top:12px">
+        <div class="field"><label for="pNeed">Besoin</label><input id="pNeed" required maxlength="180" placeholder="Ex. 20 sacs de ciment"></div>
+        <div class="grid2"><div class="field"><label for="pBudget">Budget déclaré</label><input id="pBudget" inputmode="decimal"></div><div class="field"><label for="pCur">Devise</label><select id="pCur"><option>FCFA</option><option>EUR</option><option>USD</option><option>XOF</option></select></div></div>
+        <div class="grid2"><div class="field"><label for="pDeadline">Délai souhaité</label><input id="pDeadline" type="date"></div><div class="field"><label for="pSupplier">Fournisseur envisagé</label><input id="pSupplier" maxlength="120"></div></div>
+        <button class="btn" type="submit">Générer la demande</button>
+      </form>
+    </div>
+    <div class="card"><h2>Fiche demande d’achat</h2><div id="purchaseResult" class="copybox">La demande apparaîtra ici.</div><div class="row"><button class="btn alt" id="copyPurchase" type="button">Copier</button></div></div>
+  </div>
+</section>
+
+<section id="view-registre" class="view">
+  <div class="card">
+    <h2>Registre local</h2>
+    <p class="muted">Tout est stocké dans ce navigateur, sous la clé AintDoc Phase 1. Aucun compte, aucun serveur.</p>
+    <div class="row" style="margin:12px 0"><button class="btn alt" id="exportData" type="button">Exporter JSON</button><button class="btn danger" id="clearData" type="button">Effacer le registre</button></div>
+    <div id="registerList"></div>
+  </div>
+</section>
+</main>
+<footer class="footer">AintDoc Phase 1 · prototype non bancaire · aucun dépôt, crédit, placement ou paiement · aucune promesse de revenu · données locales uniquement.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="./aindoc.js"></script>
+</body>
+</html>
