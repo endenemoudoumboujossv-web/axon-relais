@@ -210,3 +210,5 @@ tr:last-child td{border-bottom:none}
 @media (max-width:640px){.opportunity-grid,.mission-layout,.provider-grid{grid-template-columns:1fr}.agent-grid{grid-template-columns:1fr}.cycle{grid-template-columns:1fr 1fr}.header-row{flex-wrap:wrap;padding:9px 0;gap:8px}.main-nav{width:100%;justify-content:space-between;gap:2px}.main-nav a{white-space:nowrap;padding:6px 8px;font-size:.69rem}.search-input{max-width:none;margin-left:0;width:100%}}
 
 .code-inline{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem;color:var(--mint);background:rgba(4,14,12,.65);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+
+.gnose-link{color:var(--mint);text-decoration:underline;text-underline-offset:3px;font-weight:600}
