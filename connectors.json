@@ -1,0 +1,21 @@
+[
+  {"id":"twin","name":"Twin","family":"Assistant","status":"active","route":"Canal WhatsApp courant (Twin)","missing":"Rien à connecter ici pour discuter avec Twin ; la présente page web n’a pas d’accès direct à votre compte personnel."},
+  {"id":"gemini","name":"Gemini","family":"IA","status":"not_configured","route":"API Google Gemini","missing":"Clé API officielle côté serveur, jamais dans le navigateur."},
+  {"id":"chatgpt","name":"ChatGPT","family":"IA","status":"not_configured","route":"API officielle OpenAI","missing":"Clé API officielle côté serveur."},
+  {"id":"claude","name":"Claude","family":"IA","status":"not_configured","route":"API officielle Anthropic","missing":"Clé API officielle côté serveur."},
+  {"id":"perplexity","name":"Perplexity","family":"IA","status":"not_configured","route":"API officielle Perplexity","missing":"Clé API officielle côté serveur."},
+  {"id":"grok","name":"Grok","family":"IA","status":"not_configured","route":"API officielle xAI","missing":"Clé API officielle côté serveur."},
+  {"id":"muse","name":"Muse (Meta)","family":"IA","status":"unavailable","route":"Intégration officielle à confirmer","missing":"Aucun accès public documenté dans ce prototype."},
+  {"id":"pinokio","name":"Pinokio","family":"IA locale","status":"local","route":"Serveur local ou tunnel sécurisé","missing":"Machine joignable et endpoint local exposé."},
+  {"id":"ollama","name":"Ollama","family":"IA locale","status":"local","route":"API locale compatible OpenAI","missing":"Machine joignable et endpoint local exposé."},
+  {"id":"whatsapp-business","name":"WhatsApp Business","family":"Messagerie","status":"needs_auth","route":"WhatsApp Business Platform (Meta)","missing":"Numéro professionnel dédié, jeton et validation Meta."},
+  {"id":"whatsapp-personnel","name":"WhatsApp personnel","family":"Messagerie","status":"active","route":"Canal WhatsApp Twin","missing":"La page web ne lit pas le compte personnel ; vous me parlez déjà ici sur WhatsApp."},
+  {"id":"facebook","name":"Facebook","family":"Réseau social","status":"needs_auth","route":"API Meta pour Pages","missing":"Application Meta et permissions de page approuvées."},
+  {"id":"instagram","name":"Instagram","family":"Réseau social","status":"needs_auth","route":"API Meta / Instagram","missing":"Compte professionnel, application Meta et permissions."},
+  {"id":"snapchat","name":"Snapchat","family":"Réseau social","status":"unavailable","route":"Pas d’API générale de messagerie personnelle","missing":"Aucune voie officielle adaptée confirmée dans ce prototype."},
+  {"id":"tiktok","name":"TikTok","family":"Réseau social","status":"needs_auth","route":"API TikTok selon éligibilité","missing":"Application développeur et validation des accès."},
+  {"id":"vk","name":"VKontakte","family":"Réseau social","status":"needs_auth","route":"API VK","missing":"Application VK et jeton autorisé."},
+  {"id":"zoom","name":"Zoom","family":"Réunion","status":"needs_auth","route":"API Zoom et webhooks","missing":"Compte adapté et application OAuth."},
+  {"id":"linkedin","name":"LinkedIn","family":"Réseau social","status":"active","route":"Via Twin lorsque le compte est autorisé","missing":"Pas d’accès direct depuis cette page web."},
+  {"id":"x","name":"X","family":"Réseau social","status":"active","route":"Via Twin lorsque le compte est autorisé","missing":"Pas d’accès direct depuis cette page web."}
+]
