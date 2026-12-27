@@ -70,3 +70,7 @@ node server.mjs --once   # execute un tick puis quitte
 node test-backend.mjs    # 33 tests existants
 node test-agents.mjs     # 20 tests du systeme agentique
 ```
+
+## AXON GNOSE NEXUS CORP BY SETPROM (27/12/2026)
+
+Page `gnose.html` : academies internes, 8 cours gratuits a badge, 5 certifications officielles externes payantes, aides et organismes, portails toutes disciplines, portefeuille de 13 projets et etat reel des moteurs IA. Aucun diplome ni certification professionnelle n'est delivre par AXON GNOSE NEXUS. Donnees dans `gnose.json`.
