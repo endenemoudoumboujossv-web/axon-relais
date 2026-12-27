@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AXON RELAIS — poste de pilotage professionnel pour délibérer avec plusieurs IA et organiser les conversations clients.">
+  <title>AXON RELAIS — Délibérer</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="./index.html" aria-label="AXON RELAIS, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 17.5 12 5l7 12.5" stroke="#82f2cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="17.5" r="2" fill="#f2cb75"/><circle cx="19" cy="17.5" r="2" fill="#82f2cc"/><circle cx="12" cy="5" r="2" fill="#eef9f5"/></svg>
+        </span>
+        <span class="brand-text"><strong>AXON RELAIS</strong><span>Poste de pilotage</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="./index.html" aria-current="page">Délibérer</a>
+        <a href="./messages.html">Messages</a>
+        <a href="./connexions.html">Connexions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="status-dot"></span>Prototype professionnel · accès réels autorisés uniquement</div>
+        <h1>Plusieurs IA.<br><em>Un seul cap.</em></h1>
+        <p class="lead">Posez une question à votre conseil d’IA. AXON RELAIS prépare la consultation, rassemble les avis autorisés et met les points d’accord et les désaccords sous vos yeux.</p>
+      </div>
+      <aside class="hero-card" aria-label="État du prototype">
+        <h2>État réel du système</h2>
+        <p id="backendStatusLine">Vérification du backend en cours…</p>
+        <div class="progress" aria-hidden="true"><span id="readinessBar" style="width:18%"></span></div>
+        <div class="divider"></div>
+        <div class="legend">
+          <span class="badge ok">Twin : actif ici</span>
+          <span class="badge warn">IA externes : à autoriser</span>
+          <span class="badge off">Aucun faux connecteur</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="grid two" aria-label="Espace de délibération">
+      <div class="card">
+        <h3>Votre question</h3>
+        <p>Écrivez le problème, la décision ou le livrable attendu. Plus la demande est concrète, plus la synthèse sera utile.</p>
+        <form id="deliberateForm" style="margin-top:20px">
+          <div class="field">
+            <label for="question">Question à délibérer</label>
+            <textarea id="question" name="question" maxlength="3000" required placeholder="Exemple : Nous devons choisir entre finaliser ThermoScanAI PRO BIM ou lancer une nouvelle offre. Donne les risques, les priorités et la prochaine action.">Comment prioriser les corrections de ThermoScanAI PRO BIM sans promettre de revenus ni de conformité ? Donne trois actions concrètes et les risques à surveiller.</textarea>
+          </div>
+          <div class="field">
+            <label>Participants souhaités</label>
+            <div class="provider-list" id="providerList">
+              <div class="provider-toggle"><input type="checkbox" id="p-twin" value="twin" checked><label for="p-twin"><span class="spark"></span><span><strong>Twin</strong><small>Coordinateur</small></span></label></div>
+              <div class="provider-toggle"><input type="checkbox" id="p-gemini" value="gemini" checked><label for="p-gemini"><span class="spark"></span><span><strong>Gemini</strong><small>Clé officielle requise</small></span></label></div>
+              <div class="provider-toggle"><input type="checkbox" id="p-chatgpt" value="chatgpt" checked><label for="p-chatgpt"><span class="spark"></span><span><strong>ChatGPT</strong><small>Clé officielle requise</small></span></label></div>
+              <div class="provider-toggle"><input type="checkbox" id="p-claude" value="claude" checked><label for="p-claude"><span class="spark"></span><span><strong>Claude</strong><small>Clé officielle requise</small></span></label></div>
+              <div class="provider-toggle"><input type="checkbox" id="p-perplexity" value="perplexity" checked><label for="p-perplexity"><span class="spark"></span><span><strong>Perplexity</strong><small>Recherche sourcée</small></span></label></div>
+              <div class="provider-toggle"><input type="checkbox" id="p-grok" value="grok" checked><label for="p-grok"><span class="spark"></span><span><strong>Grok</strong><small>Clé officielle requise</small></span></label></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="objective">Objectif de sortie</label>
+            <select id="objective" name="objective">
+              <option value="décider">Décider</option>
+              <option value="vérifier">Vérifier une affirmation</option>
+              <option value="produire">Produire un plan d’action</option>
+              <option value="auditer">Auditer un texte ou un projet</option>
+            </select>
+          </div>
+          <button class="btn" type="submit" id="deliberateBtn">Lancer la délibération</button>
+        </form>
+      </div>
+
+      <div class="card" aria-live="polite">
+        <h3>Ce qui se passe réellement</h3>
+        <div class="grid" style="gap:12px;margin-top:16px">
+          <div class="mini"><h4>1 · Préparer</h4><p>AXON RELAIS structure la question et identifie les IA sélectionnées.</p></div>
+          <div class="mini"><h4>2 · Vérifier les accès</h4><p>Chaque fournisseur reste « non configuré » tant qu’une clé officielle ou une autorisation n’est pas branchée.</p></div>
+          <div class="mini"><h4>3 · Synthétiser</h4><p>En mode démonstration, une trame locale est produite et clairement étiquetée. Aucun avis externe n’est inventé.</p></div>
+        </div>
+        <p class="small">Pour une délibération réelle : le backend ouvre les adaptateurs officiels configurés, conserve la réponse brute, puis Twin prépare la synthèse. Les secrets restent côté serveur, jamais dans la page.</p>
+      </div>
+    </section>
+
+    <section class="result" id="result" aria-live="polite">
+      <div class="result-top">
+        <h3>Synthèse de délibération</h3>
+        <div id="resultBadges"></div>
+      </div>
+      <p id="resultNotice" class="lead" style="font-size:.9rem;margin:0 0 16px"></p>
+      <div class="synthesis-grid" id="synthesisGrid"></div>
+      <div class="divider"></div>
+      <div id="providerResponses" class="legend"></div>
+      <p class="small" id="nextStep"></p>
+    </section>
+
+    <div class="footer">
+      <span>AXON RELAIS · prototype ouvert · aucune promesse de revenu ou de partenariat</span>
+      <span>Données locales tant qu’aucun service n’est autorisé.</span>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
