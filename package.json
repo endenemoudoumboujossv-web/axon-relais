@@ -7,6 +7,7 @@
     "start": "node server.mjs",
     "loop": "node server.mjs --loop",
     "tick": "node server.mjs --once",
-    "test": "node test-backend.mjs && node test-agents.mjs"
+    "test": "node test-backend.mjs && node test-agents.mjs && node test-aintdoc.mjs",
+    "test:aintdoc": "node test-aintdoc.mjs"
   }
 }
