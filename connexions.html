@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AXON RELAIS — état réel des connexions aux IA et aux réseaux professionnels.">
+  <title>AXON RELAIS — Connexions</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="./index.html" aria-label="AXON RELAIS, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 17.5 12 5l7 12.5" stroke="#82f2cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="17.5" r="2" fill="#f2cb75"/><circle cx="19" cy="17.5" r="2" fill="#82f2cc"/><circle cx="12" cy="5" r="2" fill="#eef9f5"/></svg>
+        </span>
+        <span class="brand-text"><strong>AXON RELAIS</strong><span>Poste de pilotage</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="./index.html">Délibérer</a>
+        <a href="./messages.html">Messages</a>
+        <a href="./connexions.html" aria-current="page">Connexions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell page">
+    <div class="eyebrow"><span class="status-dot"></span>Transparence technique</div>
+    <h1 style="font-size:clamp(2.2rem,5vw,4.2rem)">Ce qui est branché.<br><em>Ce qui ne l’est pas.</em></h1>
+    <p class="lead">Chaque service a une voie d’accès différente. Cette page montre la réalité : API officielle, autorisation utilisateur, validation de plateforme ou absence d’accès public. Aucun statut n’est maquillé.</p>
+
+    <div class="section-head">
+      <h2>Registre des connexions</h2>
+      <p id="connectorSummary">Chargement de l’état réel…</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Service</th><th>Famille</th><th>Statut</th><th>Voie réelle</th><th>Ce qui manque</th></tr>
+        </thead>
+        <tbody id="connectorRows">
+          <tr><td colspan="5">Chargement…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid three" style="margin-top:20px">
+      <div class="card"><h3>IA · API officielles</h3><p>ChatGPT, Claude, Gemini, Perplexity et Grok peuvent être appelés avec les clés de leurs éditeurs. Une clé se stocke côté serveur, jamais dans le navigateur.</p></div>
+      <div class="card"><h3>IA · locales</h3><p>Pinokio et Ollama tournent sur votre machine. Twin ne peut pas les joindre tant qu’un serveur local ou un tunnel sécurisé n’est pas exposé.</p></div>
+      <div class="card"><h3>Réseaux · autorisations</h3><p>Meta, TikTok, VK, Zoom et WhatsApp Business exigent des applications et validations propres. Snapchat n’expose pas de messagerie personnelle générale.</p></div>
+    </div>
+
+    <div class="footer">
+      <span>AXON RELAIS · état vérifié côté serveur à chaque chargement</span>
+      <span>Une connexion « à autoriser » ne transmet aucune donnée.</span>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
