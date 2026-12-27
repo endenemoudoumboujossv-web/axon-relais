@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AXON RELAIS — boîte de réception unifiée pour les conversations clients autorisées.">
+  <title>AXON RELAIS — Messages</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="./index.html" aria-label="AXON RELAIS, accueil">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 17.5 12 5l7 12.5" stroke="#82f2cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="17.5" r="2" fill="#f2cb75"/><circle cx="19" cy="17.5" r="2" fill="#82f2cc"/><circle cx="12" cy="5" r="2" fill="#eef9f5"/></svg>
+        </span>
+        <span class="brand-text"><strong>AXON RELAIS</strong><span>Poste de pilotage</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="./index.html">Délibérer</a>
+        <a href="./messages.html" aria-current="page">Messages</a>
+        <a href="./connexions.html">Connexions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell page">
+    <div class="eyebrow"><span class="status-dot"></span>Boîte de réception unique · import manuel et canaux autorisés</div>
+    <h1 style="font-size:clamp(2.2rem,5vw,4.2rem)">Les conversations.<br><em>Sans dispersion.</em></h1>
+    <p class="lead">Un seul endroit pour lire, qualifier et traiter les messages professionnels. Les canaux non autorisés restent visibles comme « à connecter », pas comme de faux compteurs.</p>
+
+    <div class="section-head">
+      <h2>Boîte de démonstration</h2>
+      <p>Ajoutez une note pour tester le flux. Une fois WhatsApp Business, Meta ou un autre canal autorisé, les messages arriveront dans la même liste.</p>
+    </div>
+
+    <div class="messages-layout">
+      <section class="card">
+        <h3>Nouveau message de test</h3>
+        <p>Ce message est enregistré dans le backend local et marqué « démonstration ».</p>
+        <form id="messageForm" style="margin-top:18px">
+          <div class="field">
+            <label for="msgChannel">Canal</label>
+            <select id="msgChannel" name="channel">
+              <option value="import-manuel">Import manuel</option>
+              <option value="whatsapp-business">WhatsApp Business — à autoriser</option>
+              <option value="facebook-instagram">Facebook / Instagram — à autoriser</option>
+              <option value="tiktok">TikTok — à autoriser</option>
+              <option value="vk">VK — à autoriser</option>
+              <option value="zoom">Zoom — à autoriser</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msgAuthor">Nom du contact</label>
+            <input type="text" id="msgAuthor" name="author" maxlength="80" placeholder="Ex. Client démo" required>
+          </div>
+          <div class="field">
+            <label for="msgBody">Message</label>
+            <textarea id="msgBody" name="body" maxlength="2000" placeholder="Collez ici un message reçu dans un autre canal." required></textarea>
+          </div>
+          <button class="btn" type="submit">Ajouter à la boîte</button>
+        </form>
+      </section>
+
+      <section aria-label="Messages">
+        <div class="message-list" id="messageList">
+          <div class="message-item"><div class="message-meta"><span>Chargement…</span></div><strong>Lecture des messages</strong><p>Vérification de la boîte locale.</p></div>
+        </div>
+        <div class="inbox-detail" id="inboxDetail" hidden>
+          <div class="message-meta"><span id="detailChannel"></span><span id="detailDate"></span></div>
+          <h3 id="detailAuthor"></h3>
+          <div class="inbox-body" id="detailBody"></div>
+          <span class="badge warn">Message de démonstration — aucun canal externe connecté</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="section-head">
+      <h2>Canaux prévus</h2>
+      <p>La lecture automatique dépend des API et validations officielles de chaque plateforme.</p>
+    </div>
+    <div class="grid three">
+      <div class="card"><h3>WhatsApp Business</h3><p>Réception et réponse via la plateforme officielle Meta. Un numéro dédié et une validation sont requis.</p><div class="legend" style="margin-top:14px"><span class="badge warn">À autoriser</span></div></div>
+      <div class="card"><h3>Facebook · Instagram</h3><p>Pages et comptes professionnels via Meta. Les messages privés exigent des permissions approuvées.</p><div class="legend" style="margin-top:14px"><span class="badge warn">À autoriser</span></div></div>
+      <div class="card"><h3>WhatsApp personnel</h3><p>Vous me parlez déjà ici sur WhatsApp. Cette application ne lit pas votre compte personnel sans autorisation.</p><div class="legend" style="margin-top:14px"><span class="badge ok">Twin actif ici</span></div></div>
+      <div class="card"><h3>TikTok</h3><p>API officielle avec validation de l’application. Pas d’accès arbitraire à la boîte personnelle.</p><div class="legend" style="margin-top:14px"><span class="badge warn">À autoriser</span></div></div>
+      <div class="card"><h3>VK · Zoom</h3><p>Intégration possible via leurs API officielles, après création et autorisation d’une application.</p><div class="legend" style="margin-top:14px"><span class="badge warn">À autoriser</span></div></div>
+      <div class="card"><h3>Snapchat</h3><p>Pas d’accès général à la messagerie personnelle. Le canal restera marqué comme indisponible tant qu’aucune API officielle adaptée n’est confirmée.</p><div class="legend" style="margin-top:14px"><span class="badge off">Non disponible</span></div></div>
+    </div>
+
+    <div class="footer">
+      <span>AXON RELAIS · les statuts reflètent les autorisations réelles</span>
+      <span>Les secrets restent côté serveur, jamais dans le navigateur.</span>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
