@@ -109,8 +109,23 @@ export function createAppServer(options = {}) {
   const dataDir = options.dataDir || process.env.AXON_DATA_DIR || path.join(rootDir, 'data');
   const agentRuntime = options.agentRuntime || createAgentRuntime({ rootDir, dataDir });
   const messagesFile = path.join(dataDir, 'messages.ndjson');
+  const aintdocFile = path.join(dataDir, 'aintdoc-entries.ndjson');
   fs.mkdirSync(dataDir, { recursive: true });
   if (!fs.existsSync(messagesFile)) fs.writeFileSync(messagesFile, '', 'utf8');
+  if (!fs.existsSync(aintdocFile)) fs.writeFileSync(aintdocFile, '', 'utf8');
+
+  function readAintDocEntries() {
+    if (!fs.existsSync(aintdocFile)) return [];
+    return fs.readFileSync(aintdocFile, 'utf8').split('\n').filter(Boolean).map(line => { try { return JSON.parse(line); } catch { return null; } }).filter(Boolean);
+  }
+
+  function appendAintDocEntry(entry) {
+    fs.appendFileSync(aintdocFile, `${JSON.stringify(entry)}\n`, 'utf8');
+  }
+
+  function cleanText(value, max) {
+    return typeof value === 'string' ? value.trim().slice(0, max) : '';
+  }
 
   function readMessages() {
     if (!fs.existsSync(messagesFile)) return [];
@@ -200,6 +215,69 @@ export function createAppServer(options = {}) {
       };
       appendMessage(message);
       return sendJson(res, 201, { message });
+    }
+
+    if (pathname === '/api/aintdoc/health' && method === 'GET') {
+      return sendJson(res, 200, { name: 'AintDoc', version: '0.1.0', status: 'ok', storage: 'local-ndjson', entries: readAintDocEntries().length, whatsappWebhook: Boolean(process.env.WHATSAPP_VERIFY_TOKEN), generatedAt: new Date().toISOString() });
+    }
+
+    if (pathname === '/api/aintdoc/entries' && method === 'GET') {
+      const entries = readAintDocEntries().reverse();
+      return sendJson(res, 200, { entries, count: entries.length, storage: 'local-ndjson' });
+    }
+
+    if (pathname === '/api/aintdoc/entries' && method === 'POST') {
+      let body;
+      try { body = await readJson(req); }
+      catch (error) {
+        if (error.code === 'BODY_TOO_LARGE') return sendJson(res, 413, { error: 'Fiche trop volumineuse (200 Ko maximum).' });
+        return sendJson(res, 400, { error: 'Corps JSON invalide ou vide.' });
+      }
+      const party = cleanText(body.party, 120);
+      if (!party) return sendJson(res, 400, { error: 'Le champ party est obligatoire.' });
+      const allowedTypes = new Set(['commande','promesse','facture','document','message']);
+      const type = allowedTypes.has(body.type) ? body.type : 'commande';
+      const amount = body.amount === undefined || body.amount === '' ? null : Number(body.amount);
+      if (amount !== null && (!Number.isFinite(amount) || amount < 0)) return sendJson(res, 400, { error: 'Montant invalide.' });
+      const entry = {
+        id: randomUUID(), type, party, amount,
+        currency: cleanText(body.currency, 8) || 'XAF',
+        due: cleanText(body.due, 10), proof: cleanText(body.proof, 180),
+        missing: cleanText(body.missing, 180), note: cleanText(body.note, 1000),
+        source: cleanText(body.source, 30) || 'api',
+        createdAt: new Date().toISOString()
+      };
+      appendAintDocEntry(entry);
+      return sendJson(res, 201, { entry });
+    }
+
+    if (pathname === '/api/aintdoc/whatsapp/webhook' && method === 'GET') {
+      const url = new URL(req.url || '/', 'http://localhost');
+      const mode = url.searchParams.get('hub.mode') || url.searchParams.get('hub.mode');
+      const token = url.searchParams.get('hub.verify_token') || url.searchParams.get('hub.verify_token');
+      const challenge = url.searchParams.get('hub.challenge') || url.searchParams.get('hub.challenge');
+      if (mode === 'subscribe' && token && process.env.WHATSAPP_VERIFY_TOKEN && token === process.env.WHATSAPP_VERIFY_TOKEN) return sendText(res, 200, challenge || '');
+      return sendJson(res, 403, { error: 'Vérification WhatsApp refusée.' });
+    }
+
+    if (pathname === '/api/aintdoc/whatsapp/webhook' && method === 'POST') {
+      let body;
+      try { body = await readJson(req); }
+      catch (error) {
+        if (error.code === 'BODY_TOO_LARGE') return sendJson(res, 413, { error: 'Webhook trop volumineux (200 Ko maximum).' });
+        return sendJson(res, 400, { error: 'Corps JSON invalide ou vide.' });
+      }
+      const change = body.entry?.[0]?.changes?.[0]?.value;
+      const message = change?.messages?.[0];
+      if (!message) return sendJson(res, 200, { received: true, stored: false, reason: 'no_message' });
+      const text = message.text?.body || message.button?.text || message.interactive?.list_reply?.title || '';
+      const entry = {
+        id: randomUUID(), type: 'message', party: cleanText(message.from || 'WhatsApp inconnu', 120),
+        amount: null, currency: '', due: '', proof: cleanText(message.id, 180), missing: '',
+        note: cleanText(text, 1000), source: 'whatsapp-webhook', createdAt: new Date().toISOString()
+      };
+      appendAintDocEntry(entry);
+      return sendJson(res, 200, { received: true, stored: true, entryId: entry.id });
     }
 
     const agentResult = await agentRuntime.handleRequest(method, pathname, () => readJson(req));
