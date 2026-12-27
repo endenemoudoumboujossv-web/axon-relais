@@ -1,0 +1,325 @@
+{
+  "updatedAt": "2026-12-27",
+  "entity": "AXON GNOSE NEXUS CORP BY SETPROM",
+  "tagline": "Apprendre gratuitement. Prouver par des badges. Ne jamais vendre un diplôme.",
+  "legalNotice": "AXON GNOSE NEXUS ne délivre aucun diplôme national ni certification professionnelle. Les parcours internes produisent des badges numériques et des attestations de suivi non diplômantes. Les certifications reconnues listées sont externes, payantes et délivrées par leurs organismes.",
+  "academies": [
+    {
+      "id": "agent-zero",
+      "name": "AGENT ZÉRO",
+      "provider": "AXON GNOSE / SETPROM",
+      "state": "en ligne",
+      "duration": "6 modules",
+      "result": "5 badges-preuves + attestation de fin de formation non diplômante",
+      "url": "https://endenemoudoumboujossv-web.github.io/agent-zero/",
+      "note": "Examen par soutenance de 20 min et preuve technique; ne délivre ni diplôme ni certification professionnelle."
+    },
+    {
+      "id": "mado",
+      "name": "MADO — assistante et université",
+      "provider": "SETPROM",
+      "state": "en ligne",
+      "duration": "Application + 6 onglets",
+      "result": "Université, diplômes (suivi administratif), certifications, journal",
+      "url": "https://endenemoudoumboujossv-web.github.io/mado/",
+      "note": "MADO est une interface personnelle; elle ne délivre pas de diplôme. Version hologramme également disponible.",
+      "secondUrl": "https://endenemoudoumboujossv-web.github.io/mado-hologramme/"
+    },
+    {
+      "id": "thermoscanai-academy",
+      "name": "ThermoScanAI Academy",
+      "provider": "AXON GNOSE / ThermoScanAI",
+      "state": "prototype local non publié",
+      "duration": "5 modules",
+      "result": "5 badges + attestation de suivi non diplômante",
+      "url": null,
+      "note": "Contenu créé le 25/12/2026; aucun lien public vérifié au 27/12/2026."
+    },
+    {
+      "id": "geniola",
+      "name": "GENIOLA",
+      "provider": "à confirmer",
+      "state": "à documenter",
+      "duration": "inconnu",
+      "result": "aucune preuve ou fiche retrouvée",
+      "url": null,
+      "note": "Nom cité par le fondateur; aucun fichier, dépôt ou lien retrouvé le 27/12/2026. Aucune promesse ni lien inventé."
+    }
+  ],
+  "courses": [
+    {
+      "id": "openai-foundations",
+      "name": "AI Foundations",
+      "provider": "OpenAI Academy",
+      "duration": "70 min",
+      "result": "Badge après quiz (seuil indicatif 80 %)",
+      "language": "Anglais",
+      "cost": "0 €",
+      "url": "https://academy.openai.com/home/courses/ai-foundations-dnq5w",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "ibm-literacy",
+      "name": "AI Literacy",
+      "provider": "IBM SkillsBuild",
+      "duration": "4 h",
+      "result": "Badge numérique Credly",
+      "language": "Français",
+      "cost": "0 €",
+      "url": "https://skillsbuild.org/fr",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "google-genai",
+      "name": "Introduction to Generative AI",
+      "provider": "Google Skills",
+      "duration": "45 min",
+      "result": "Badge",
+      "language": "Français / anglais",
+      "cost": "0 €",
+      "url": "https://skills.google/paths/118",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "meta-whatsapp",
+      "name": "Use WhatsApp for a business",
+      "provider": "Meta Blueprint",
+      "duration": "18 min",
+      "result": "Attestation",
+      "language": "Anglais",
+      "cost": "0 €",
+      "url": "https://www.facebookblueprint.com/student/path/211565-use-whatsapp-business",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "microsoft-ai",
+      "name": "Introduction to AI concepts",
+      "provider": "Microsoft Learn",
+      "duration": "40 min",
+      "result": "Badge",
+      "language": "Français",
+      "cost": "0 €",
+      "url": "https://learn.microsoft.com/fr-fr/training/modules/get-started-ai-fundamentals/",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "linkedin-genai",
+      "name": "Career Essentials in Generative AI",
+      "provider": "Microsoft et LinkedIn",
+      "duration": "Environ 4 h",
+      "result": "Certificat de complétion",
+      "language": "Anglais",
+      "cost": "0 € (gratuit jusqu'en 2027 selon source du 22/12)",
+      "url": "https://www.linkedin.com/learning/paths/career-essentials-in-generative-ai-by-microsoft-and-linkedin",
+      "checked": "2026-12-22"
+    },
+    {
+      "id": "anthropic-fluency",
+      "name": "AI Fluency",
+      "provider": "Anthropic Academy",
+      "duration": "Environ 4 h",
+      "result": "Badge de complétion",
+      "language": "Anglais",
+      "cost": "0 €",
+      "url": "https://www.anthropic.com/ai-fluency",
+      "checked": "2026-12-24"
+    },
+    {
+      "id": "elements-ai",
+      "name": "Elements of AI",
+      "provider": "Université d'Helsinki / MinnaLearn",
+      "duration": "6 chapitres",
+      "result": "Certificat de participation gratuit",
+      "language": "Français",
+      "cost": "0 €",
+      "url": "https://course.elementsofai.com/fr/",
+      "checked": "2026-12-24"
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Microsoft AI-901 — Azure AI Fundamentals",
+      "price": "Environ 99 USD",
+      "duration": "45 min",
+      "language": "Français",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-901/",
+      "note": "Examen payant; remplace AI-900 retiré le 30/06/2026 selon source du 24/12."
+    },
+    {
+      "name": "AWS Certified AI Practitioner",
+      "price": "100 USD (environ 85 EUR HT)",
+      "duration": "90 min",
+      "language": "Français",
+      "url": "https://aws.amazon.com/certification/certified-ai-practitioner/",
+      "note": "Examen payant; validité 3 ans selon source du 24/12."
+    },
+    {
+      "name": "Google Cloud Generative AI Leader",
+      "price": "99 USD + taxes",
+      "duration": "90 min",
+      "language": "Anglais",
+      "url": "https://cloud.google.com/learn/certification/generative-ai-leader?hl=fr",
+      "note": "Examen payant; validité 3 ans selon source du 24/12."
+    },
+    {
+      "name": "Claude Certified Associate — Foundations",
+      "price": "99 USD",
+      "duration": "120 min",
+      "language": "Anglais",
+      "url": "https://claude.com/resources/articles/four-role-based-claude-certifications",
+      "note": "Réservé aux salariés d'organisations du Claude Partner Network selon source du 24/12."
+    },
+    {
+      "name": "OpenAI Certified",
+      "price": "Non public",
+      "duration": "Non public",
+      "language": "Non public",
+      "url": "https://academy.openai.com/",
+      "note": "Sur invitation pour espaces ChatGPT Enterprise et Edu; aucun examen public individuel selon source du 24/12."
+    }
+  ],
+  "aids": [
+    {
+      "name": "Innov'up Île-de-France",
+      "organization": "Région Île-de-France",
+      "url": "https://www.iledefrance.fr/aides-et-appels-a-projets/innovup",
+      "note": "Aide à l'innovation; éligibilité à vérifier selon le projet et le statut."
+    },
+    {
+      "name": "Aide au développement DeepTech",
+      "organization": "Bpifrance",
+      "url": "https://www.bpifrance.fr/catalogue-offres/aide-au-developpement-deeptech",
+      "note": "Dispositif DeepTech; conditions et montants à vérifier auprès de Bpifrance."
+    },
+    {
+      "name": "Compte personnel de formation (CPF)",
+      "organization": "Caisse des dépôts / État",
+      "url": "https://www.moncompteformation.gouv.fr/",
+      "note": "Formations éligibles variables; ne remplace pas un diplôme."
+    },
+    {
+      "name": "France Compétences",
+      "organization": "France Compétences",
+      "url": "https://www.francecompetences.fr/",
+      "note": "Répertoires officiels RNCP et RS; vérifier qu'un titre est réellement enregistré."
+    },
+    {
+      "name": "France Travail",
+      "organization": "France Travail",
+      "url": "https://www.francetravail.fr/",
+      "note": "Aides, formations et accompagnement; éligibilité selon situation."
+    },
+    {
+      "name": "Service-Public.fr",
+      "organization": "État français",
+      "url": "https://www.service-public.fr/",
+      "note": "Portail officiel pour vérifier une aide ou une démarche administrative."
+    }
+  ],
+  "openPortals": [
+    {
+      "name": "Khan Academy",
+      "domain": "Sciences, maths, économie",
+      "url": "https://www.khanacademy.org/",
+      "note": "Ressources gratuites; vérifier la langue et le niveau."
+    },
+    {
+      "name": "MIT OpenCourseWare",
+      "domain": "Sciences, ingénierie, informatique",
+      "url": "https://ocw.mit.edu/",
+      "note": "Cours universitaires ouverts; pas de diplôme MIT délivré."
+    },
+    {
+      "name": "OpenStax",
+      "domain": "Manuels universitaires",
+      "url": "https://openstax.org/",
+      "note": "Manuels gratuits; license et niveau à vérifier."
+    },
+    {
+      "name": "FUN MOOC",
+      "domain": "Toutes disciplines",
+      "url": "https://www.fun-mooc.fr/",
+      "note": "Cours ouverts francophones; badges et attestations variables."
+    },
+    {
+      "name": "Wikiversité",
+      "domain": "Toutes disciplines",
+      "url": "https://fr.wikiversity.org/",
+      "note": "Ressources collaboratives; pas de certification officielle."
+    },
+    {
+      "name": "Légifrance",
+      "domain": "Droit et institutions",
+      "url": "https://www.legifrance.gouv.fr/",
+      "note": "Source officielle juridique; pas un cours."
+    }
+  ],
+  "portfolio": [
+    {
+      "name": "AXON RELAIS",
+      "role": "Poste de pilotage IA, niche emplois et agents",
+      "url": "https://endenemoudoumboujossv-web.github.io/axon-relais/"
+    },
+    {
+      "name": "AGENT ZÉRO",
+      "role": "Formation interne, badges-preuves et attestation de suivi",
+      "url": "https://endenemoudoumboujossv-web.github.io/agent-zero/"
+    },
+    {
+      "name": "MADO",
+      "role": "Assistante holographique et espace universitaire personnel",
+      "url": "https://endenemoudoumboujossv-web.github.io/mado/"
+    },
+    {
+      "name": "MADO hologramme",
+      "role": "Version hologramme et PWA",
+      "url": "https://endenemoudoumboujossv-web.github.io/mado-hologramme/"
+    },
+    {
+      "name": "ThermoScanAI PRO BIM",
+      "role": "Pré-audit thermique et outils BIM",
+      "url": "https://endenemoudoumboujossv-web.github.io/thermoscanai-pro-bim/"
+    },
+    {
+      "name": "ThermoScanAI",
+      "role": "Vitrine de pré-audit thermique",
+      "url": "https://endenemoudoumboujossv-web.github.io/thermoscanai/"
+    },
+    {
+      "name": "Galerie IA",
+      "role": "Recherche locale de photos en langage courant",
+      "url": "https://endenemoudoumboujossv-web.github.io/galerie-ia/"
+    },
+    {
+      "name": "AXON-GNOSE NFT",
+      "role": "Collection numérique originale en pré-mint, sans vente active",
+      "url": "https://endenemoudoumboujossv-web.github.io/axon-gnose-nft/"
+    },
+    {
+      "name": "LEX GLOBAL AI",
+      "role": "Intelligence juridique et droit des étrangers",
+      "url": "https://endenemoudoumboujossv-web.github.io/lex-global-ai/"
+    },
+    {
+      "name": "CRM influenceurs",
+      "role": "CRM Setprom des influenceurs internationaux",
+      "url": "https://endenemoudoumboujossv-web.github.io/crm-influenceurs/"
+    },
+    {
+      "name": "SPORTRAIN ARGO",
+      "role": "Démonstration sportive avec probabilités honnêtes",
+      "url": "https://endenemoudoumboujossv-web.github.io/sportrain-argo/"
+    },
+    {
+      "name": "CLIP GOSPEL EXPRESS",
+      "role": "Tunnel de vente de clips verticaux gospel",
+      "url": "https://endenemoudoumboujossv-web.github.io/clip-gospel-express/"
+    },
+    {
+      "name": "IAG-S&L",
+      "role": "Dons et affiliation avec transparence",
+      "url": "https://endenemoudoumboujossv-web.github.io/iag-sl/"
+    }
+  ],
+  "aiNote": "Twin reste l'orchestrateur de la relation de travail via WhatsApp. Les autres moteurs ne sont pas déclarés actifs sans clé serveur ou API officielle. Muse n'a pas d'API publique documentée pour cet usage."
+}
