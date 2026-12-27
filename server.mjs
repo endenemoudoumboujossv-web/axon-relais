@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
+import { createAgentRuntime } from './agents-core.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const VERSION = '0.1.0';
@@ -106,6 +107,7 @@ export function buildDemoDeliberation(payload, connectors) {
 export function createAppServer(options = {}) {
   const rootDir = options.rootDir || __dirname;
   const dataDir = options.dataDir || process.env.AXON_DATA_DIR || path.join(rootDir, 'data');
+  const agentRuntime = options.agentRuntime || createAgentRuntime({ rootDir, dataDir });
   const messagesFile = path.join(dataDir, 'messages.ndjson');
   fs.mkdirSync(dataDir, { recursive: true });
   if (!fs.existsSync(messagesFile)) fs.writeFileSync(messagesFile, '', 'utf8');
@@ -200,6 +202,9 @@ export function createAppServer(options = {}) {
       return sendJson(res, 201, { message });
     }
 
+    const agentResult = await agentRuntime.handleRequest(method, pathname, () => readJson(req));
+    if (agentResult) return sendJson(res, agentResult.status, agentResult.payload);
+
     if (pathname.startsWith('/api/')) {
       return sendJson(res, 404, { error: 'Route API inconnue.' });
     }
@@ -245,10 +250,29 @@ export function createAppServer(options = {}) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const port = Number(process.env.PORT || 8788);
-  const server = createAppServer();
-  server.listen(port, '127.0.0.1', () => {
-    console.log(`AXON RELAIS ${VERSION} — http://127.0.0.1:${port}`);
-    console.log('Mode démonstration : aucune IA externe interrogée.');
-  });
+  const runtime = createAgentRuntime({ rootDir: __dirname });
+  if (process.argv.includes('--once')) {
+    const result = runtime.runTick();
+    console.log(JSON.stringify(result, null, 2));
+  } else {
+    const port = Number(process.env.PORT || 8788);
+    const host = process.env.HOST || '127.0.0.1';
+    const useLoop = process.argv.includes('--loop');
+    if (useLoop) {
+      const interval = Number(process.env.AXON_INTERVAL_MS || 900000);
+      runtime.startLoop(interval);
+      console.log('Boucle de suivi active: controle toutes les ' + Math.round(Math.max(30000, interval) / 60000) + ' minutes. Aucun appel IA automatique.');
+    }
+    const server = createAppServer({ agentRuntime: runtime });
+    server.listen(port, host, () => {
+      console.log('AXON RELAIS ' + VERSION + ' - http://' + host + ':' + port);
+      console.log('Mode local-first: aucune IA externe interrogee sans cle serveur et sans action explicite.');
+    });
+    const shutdown = () => {
+      runtime.stopLoop();
+      server.close(() => process.exit(0));
+    };
+    process.on('SIGINT', shutdown);
+    process.on('SIGTERM', shutdown);
+  }
 }
