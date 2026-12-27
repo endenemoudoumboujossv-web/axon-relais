@@ -40,7 +40,8 @@
   }
   function cacheFor(lang){ if(caches[lang])return caches[lang]; var o={}; if(storageOk){try{o=JSON.parse(localStorage.getItem(CACHE_PREFIX+lang)||'{}')||{};}catch(e){o={};}} caches[lang]=o; return o; }
   function saveCache(lang){ if(!storageOk)return; try{localStorage.setItem(CACHE_PREFIX+lang,JSON.stringify(cacheFor(lang)));}catch(e){} }
-  function getTranslated(text,lang){ var c=cacheFor(lang); if(Object.prototype.hasOwnProperty.call(c,text))return c[text]; var st=STATIC[lang]; if(st&&Object.prototype.hasOwnProperty.call(st,text))return st[text]; return null; }
+  function sameOk(src,tr){var n1=String(src).replace(/\s+/g,' ').trim().toLowerCase(),n2=String(tr).replace(/\s+/g,' ').trim().toLowerCase();if(n1!==n2)return true;if(src.indexOf(' ')>0&&src.length>15)return false;for(var i=0;i<PROTECT_WORDS.length;i++){if(n1===PROTECT_WORDS[i].toLowerCase())return true;}return src.length<=15;}
+  function getTranslated(text,lang){ var c=cacheFor(lang); if(Object.prototype.hasOwnProperty.call(c,text)){var v=c[text];return sameOk(text,v)?v:null;} var st=STATIC[lang]; if(st&&Object.prototype.hasOwnProperty.call(st,text)){var sv=st[text];return sameOk(text,sv)?sv:null;} return null; }
   function collectTextNodes(root){
     var out=[]; if(!root)return out;
     var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||p.closest(IGNORE_TEXT))return NodeFilter.FILTER_REJECT;if(!isTranslatable(n.nodeValue))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
@@ -92,13 +93,18 @@
     full=full.replace(/[［【]/g,'[').replace(/[］】]/g,']').replace(/[０-９]/g,function(d){return String(d.charCodeAt(0)-65296);});
     full=full.replace(/\[\s*\[?\s*(\d+)\s*\]?\s*\]/g,'[[$1]]');
     var matches=Array.from(full.matchAll(/\[\[(\d+)\]\]/g)),found=0,c=cacheFor(lang);
-    for(var i=0;i<matches.length;i++){var idx=parseInt(matches[i][1],10);if(idx<0||idx>=items.length)continue;var start=matches[i].index+matches[i][0].length,end=i+1<matches.length?matches[i+1].index:full.length;var tr=full.slice(start,end).replace(/^\s+|\s+$/g,'');if(tr){c[items[idx]]=restoreText(tr,tokens||[]);found++;}}
+    for(var i=0;i<matches.length;i++){var idx=parseInt(matches[i][1],10);if(idx<0||idx>=items.length)continue;var start=matches[i].index+matches[i][0].length,end=i+1<matches.length?matches[i+1].index:full.length;var tr=full.slice(start,end).replace(/^\s+|\s+$/g,'');if(tr){var restored=restoreText(tr,tokens||[]);if(sameOk(items[idx],restored)){c[items[idx]]=restored;found++;}}}
     if(found)saveCache(lang); return found===items.length;
   }
   function escRe(x){var chars=['.','*','+','?','^','$','(',')','[',']','{','}','|'];for(var k=0;k<chars.length;k++){x=x.split(chars[k]).join(String.fromCharCode(92)+chars[k]);}return x;}
   function protectText(s,tokens){ for(var i=0;i<PROTECT_WORDS.length;i++){var w=PROTECT_WORDS[i];var rx=new RegExp(escRe(w),'gi');s=s.replace(rx,function(m){var idx=tokens.indexOf(m);if(idx<0){idx=tokens.length;tokens.push(m);}return 'AXONBRD'+idx+'Z';});} return s; }
   function restoreText(s,tokens){ return s.replace(/AXONBRD(\d+)Z/g,function(m,i){return tokens[+i]!==undefined?tokens[+i]:m;}); }
   function myMemoryLang(lang){var m={zh:'zh-CN',ar:'ar-SA',ur:'ur-PK',arz:'ar-EG',pnb:'pa-PK',fil:'tl-PH'};return m[lang]||lang;}
+  async function tryMyMemory(items,masked,tokens,lang){
+    var ok=0;
+    for(var i=0;i<items.length;i++){if(getTranslated(items[i],lang)!==null){ok++;continue;}if(masked[i].length>450)continue;try{var u='https://api.mymemory.translated.net/get?q='+encodeURIComponent(masked[i])+'&langpair=fr|'+encodeURIComponent(myMemoryLang(lang));var r=await fetch(u,{cache:'no-store'});var d=await r.json();var tr=d&&d.responseData&&d.responseData.translatedText;if(tr&&!/^MYMEMORY WARNING/i.test(tr)){var restored=restoreText(tr,tokens);if(sameOk(items[i],restored)){cacheFor(lang)[items[i]]=restored;ok++;}}}catch(e2){break;}}
+    if(ok)saveCache(lang); return ok===items.length;
+  }
   async function translateChunk(items,lang){
     var tokens=[],masked=items.map(function(s){return protectText(s,tokens);});
     try{
@@ -106,11 +112,11 @@
       var url='https://translate.googleapis.com/translate_a/single?client=gtx&sl=fr&tl='+encodeURIComponent(API_LANG[lang]||lang)+'&dt=t&q='+encodeURIComponent(payload);
       var res=await fetch(url,{method:'GET',cache:'no-store'}); if(!res.ok)throw new Error('HTTP '+res.status);
       var data=await res.json(),full=(data[0]||[]).map(function(x){return x[0]||'';}).join('');
-      return storeParsed(full,items,lang,tokens);
+      if(storeParsed(full,items,lang,tokens))return true;
+      return await tryMyMemory(items,masked,tokens,lang);
     }catch(e){
-      console.warn('AXON I18N v3: lot principal indisponible',lang,e); var ok=0;
-      for(var i=0;i<items.length;i++){if(masked[i].length>450)continue;try{var u='https://api.mymemory.translated.net/get?q='+encodeURIComponent(masked[i])+'&langpair=fr|'+encodeURIComponent(myMemoryLang(lang));var r=await fetch(u,{cache:'no-store'});var d=await r.json();var tr=d&&d.responseData&&d.responseData.translatedText;if(tr&&!/^MYMEMORY WARNING/i.test(tr)){cacheFor(lang)[items[i]]=restoreText(tr,tokens);ok++;}}catch(e2){break;}}
-      if(ok)saveCache(lang); return ok===items.length;
+      console.warn('AXON I18N v3: lot principal indisponible',lang,e);
+      return await tryMyMemory(items,masked,tokens,lang);
     }
   }
   async function translateMissing(lang){
