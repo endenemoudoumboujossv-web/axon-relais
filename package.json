@@ -1,0 +1,12 @@
+{
+  "name": "axon-relais",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "loop": "node server.mjs --loop",
+    "tick": "node server.mjs --once",
+    "test": "node test-backend.mjs && node test-agents.mjs"
+  }
+}
