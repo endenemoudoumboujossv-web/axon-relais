@@ -34,6 +34,7 @@
   <button class="tab" data-view="facture">Facture</button>
   <button class="tab" data-view="dossier">Dossier</button>
   <button class="tab" data-view="achat">Demande d’achat</button>
+  <button class="tab" data-view="devises">Devises</button>
   <button class="tab" data-view="registre">Registre</button>
 </nav>
 
@@ -139,6 +140,34 @@
       </form>
     </div>
     <div class="card"><h2>Fiche demande d’achat</h2><div id="purchaseResult" class="copybox">La demande apparaîtra ici.</div><div class="row"><button class="btn alt" id="copyPurchase" type="button">Copier</button></div></div>
+  </div>
+</section>
+
+<section id="view-devises" class="view">
+  <div class="grid2">
+    <div class="card">
+      <h2>Convertisseur mondial</h2>
+      <p class="muted">Taux du jour fournis par exchangerate-api.com. AintDoc affiche une conversion indicative; il ne réalise aucune opération de change.</p>
+      <form id="fxForm" class="stack" style="margin-top:12px">
+        <div class="field"><label for="fxAmount">Montant</label><input id="fxAmount" inputmode="decimal" placeholder="100"></div>
+        <div class="grid2">
+          <div class="field"><label for="fxFrom">Devise source</label><select id="fxFrom"></select></div>
+          <div class="field"><label for="fxTo">Devise cible</label><select id="fxTo"></select></div>
+        </div>
+        <div class="field"><label for="fxProject">Projet (optionnel)</label><input id="fxProject" maxlength="120" placeholder="Ex. projet MADO"></div>
+        <div class="row"><button class="btn" type="submit">Convertir</button><button class="btn alt" id="fxRefresh" type="button">Actualiser les taux</button></div>
+      </form>
+      <p class="small" id="fxStatus">Chargement des taux…</p>
+    </div>
+    <div class="card">
+      <h2>Résultat</h2>
+      <div id="fxResult" class="copybox">Le résultat apparaîtra ici.</div>
+      <div class="row"><button class="btn gold" id="fxCopy" type="button">Copier</button></div>
+      <div style="height:1px;background:var(--line);margin:16px 0"></div>
+      <h3>Taux manuel de secours</h3>
+      <div class="grid2"><div class="field"><label for="fxManual">1 devise source = … devise cible</label><input id="fxManual" inputmode="decimal" placeholder="Ex. 1.07"></div><button class="btn alt" id="fxManualBtn" type="button" style="align-self:end">Utiliser ce taux</button></div>
+      <p class="small">Si l’API est indisponible ou si vous avez un taux officiel, saisissez-le ici. La conversion reste indicative.</p>
+    </div>
   </div>
 </section>
 
