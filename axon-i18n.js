@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  if (window.AXON_I18N && window.AXON_I18N.version === 1) return;
+  if (window.AXON_I18N && window.AXON_I18N.version === 2) return;
 
   var LANGS = [
     {code:'fr', name:'Français', dir:'ltr'},
@@ -28,12 +28,17 @@
     {code:'fil', name:'Filipino / Tagalog', dir:'ltr'},
     {code:'ta', name:'தமிழ் — Tamoul', dir:'ltr'},
     {code:'yue', name:'粵語 — Cantonais (Yue)', dir:'ltr'},
-    {code:'wuu', name:'吴语 — Wu (shanghaïen)', dir:'ltr'}
+    {code:'wuu', name:'吴语 — Wu (shanghaïen)', dir:'ltr'},
+    {code:'ln', name:'Lingala', dir:'ltr'},
+    {code:'bm', name:'Bamanankan — Bambara', dir:'ltr'},
+    {code:'wo', name:'Wolof', dir:'ltr'}
   ];
   var LANG_MAP = {};
   LANGS.forEach(function (l) { LANG_MAP[l.code] = l; });
+  var STATIC = window.AXON_I18N_STATIC || {};
+  var API_LANG = { wuu: 'zh-CN' };
 
-  var CACHE_PREFIX = 'axon_i18n_v1_';
+  var CACHE_PREFIX = 'axon_i18n_v2_';
   var LANG_KEY = 'axon_lang';
   var IGNORE_SELECTOR = 'script,style,noscript,textarea,code,pre,.lb,.lang-bar,.no-translate,[translate="no"],#axon-i18n-status';
   var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
@@ -87,7 +92,10 @@
 
   function getTranslated(text, lang) {
     var c = cacheFor(lang);
-    return Object.prototype.hasOwnProperty.call(c, text) ? c[text] : null;
+    if (Object.prototype.hasOwnProperty.call(c, text)) return c[text];
+    var st = STATIC[lang];
+    if (st && Object.prototype.hasOwnProperty.call(st, text)) return st[text];
+    return null;
   }
 
   function collectTextNodes(root) {
@@ -191,7 +199,8 @@
   }
 
   function storeParsed(full, items, lang) {
-    full = full.replace(/\[\s*\[\s*(\d+)\s*\]\s*\]/g, '[[$1]]');
+    full = full.replace(/[［【]/g, '[').replace(/[］】]/g, ']').replace(/[０-９]/g, function (d) { return String(d.charCodeAt(0) - 65296); });
+    full = full.replace(/\[\s*\[?\s*(\d+)\s*\]?\s*\]/g, '[[$1]]');
     var matches = Array.from(full.matchAll(/\[\[(\d+)\]\]/g));
     var found = 0;
     var c = cacheFor(lang);
@@ -216,7 +225,7 @@
     try {
       var payload = items.map(function (s, i) { return '[[' + i + ']]\n' + s; }).join('\n');
       var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=fr&tl=' +
-        encodeURIComponent(lang) + '&dt=t&q=' + encodeURIComponent(payload);
+        encodeURIComponent(API_LANG[lang] || lang) + '&dt=t&q=' + encodeURIComponent(payload);
       var res = await fetch(url, { method: 'GET', cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       var data = await res.json();
@@ -343,7 +352,7 @@
   }
 
   window.AXON_I18N = {
-    version: 1,
+    version: 2,
     languages: LANGS,
     setLanguage: function (lang, btn) {
       if (typeof window.setLang === 'function') window.setLang(lang, btn);
