@@ -164,6 +164,23 @@ try {
     assert.match(r.text, /agents.js/);
   });
 
+  await test('page gnose servie avec toutes les sections', async () => {
+    const r = await request('/gnose.html');
+    assert.equal(r.status, 200);
+    assert.match(r.text, /AXON GNOSE NEXUS CORP BY SETPROM/);
+    assert.match(r.text, /Cours gratuits/);
+    assert.match(r.text, /gnose.js/);
+  });
+
+  await test('donnees gnose valides et sans diplome maison', async () => {
+    const r = await request('/gnose.json');
+    assert.equal(r.status, 200);
+    assert.equal(r.json.courses.length, 8);
+    assert.equal(r.json.certifications.length, 5);
+    assert.equal(r.json.portfolio.length, 13);
+    assert.match(r.json.legalNotice, /aucun diplôme national/i);
+  });
+
   await test('scripts frontend servis', async () => {
     const n = await request('/niche.js');
     const a = await request('/agents.js');
