@@ -22,6 +22,7 @@
   var IGNORE_ATTR = 'script,style,noscript,.lb,.lang-bar,.no-translate,[data-no-i18n],.twin-user';
   var ATTRS = ['placeholder','title','aria-label','alt'];
   var MAX_CHARS = 2200, MAX_ITEMS = 48;
+  var GLOSSARY = {"Accès rapide":{"ar":"الوصول السريع","arz":"الوصول السريع","bm":"Sɔrɔli nɔgɔman","bn":"দ্রুত প্রবেশ","de":"Schnellzugriff","en":"Quick access","es":"Acceso rápido","fil":"Mabilisang access","fr":"Accès rapide","hi":"त्वरित पहुँच","id":"Akses cepat","ja":"クイックアクセス","ln":"Kokɔta ya noki","mr":"जलद प्रवेश","pcm":"Quick access","pnb":"فوری رسائی","pt":"Acesso rápido","ru":"Быстрый доступ","sw":"Ufikiaji wa haraka","ta":"விரைவு அணுகல்","te":"త్వరిత ప్రాప్యత","tr":"Hızlı erişim","ur":"فوری رسائی","vi":"Truy cập nhanh","wo":"Jot ci gaaw","wuu":"快速访问","yue":"快速存取","zh":"快速访问"}};
   var PROTECT_WORDS = ['ThermoScanAI','ThermoscanAI','Thermoscan','Twin','Stripe','LinkedIn','Facebook','Instagram','YouTube','TikTok','Telegram','Snapchat','Spotify','WhatsApp','Google Maps','OpenStreetMap','Copernicus','Géoportail','Geoportail','Cadastre','BDNB','ADEME','ANAH','CEREMA','RE2020','BACS','IFC','BIM','API','PDF','SaaS','MaPrimeRénov','Eco-PTZ'];
   var HAS_LETTER; try { HAS_LETTER = new RegExp('\\p{L}','u'); } catch(e) { HAS_LETTER = /[A-Za-zÀ-ÖØ-öø-ÿ]/; }
   var caches = {}, missing = {}, busy = false, pendingLang = null, currentLang = 'fr', origTitle = '', metaDesc = null, origMetaDesc = '';
@@ -41,7 +42,7 @@
   function cacheFor(lang){ if(caches[lang])return caches[lang]; var o={}; if(storageOk){try{o=JSON.parse(localStorage.getItem(CACHE_PREFIX+lang)||'{}')||{};}catch(e){o={};}} caches[lang]=o; return o; }
   function saveCache(lang){ if(!storageOk)return; try{localStorage.setItem(CACHE_PREFIX+lang,JSON.stringify(cacheFor(lang)));}catch(e){} }
   function sameOk(src,tr){var n1=String(src).replace(/\s+/g,' ').trim().toLowerCase(),n2=String(tr).replace(/\s+/g,' ').trim().toLowerCase();if(n1!==n2)return true;if(src.indexOf(' ')>0&&src.length>15)return false;for(var i=0;i<PROTECT_WORDS.length;i++){if(n1===PROTECT_WORDS[i].toLowerCase())return true;}return src.length<=15;}
-  function getTranslated(text,lang){ var c=cacheFor(lang); if(Object.prototype.hasOwnProperty.call(c,text)){var v=c[text];return sameOk(text,v)?v:null;} var st=STATIC[lang]; if(st&&Object.prototype.hasOwnProperty.call(st,text)){var sv=st[text];return sameOk(text,sv)?sv:null;} return null; }
+  function getTranslated(text,lang){ var gl=GLOSSARY[text]; if(gl&&gl[lang])return gl[lang]; var c=cacheFor(lang); if(Object.prototype.hasOwnProperty.call(c,text)){var v=c[text];return sameOk(text,v)?v:null;} var st=STATIC[lang]; if(st&&Object.prototype.hasOwnProperty.call(st,text)){var sv=st[text];return sameOk(text,sv)?sv:null;} return null; }
   function collectTextNodes(root){
     var out=[]; if(!root)return out;
     var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||p.closest(IGNORE_TEXT))return NodeFilter.FILTER_REJECT;if(!isTranslatable(n.nodeValue))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
@@ -154,6 +155,7 @@
   function installSetLang(){
     window.setLang=function(lang,btn){
       if(!LANG_MAP[lang])lang='fr'; applyLanguage(lang,{btn:btn,allowRefresh:false});
+      try{if(typeof window.tsClock==='function')window.tsClock();}catch(e){}
       try{if(typeof window.toast==='function')window.toast('🌐 '+LANG_MAP[lang].name);}catch(e){}
     };
   }
