@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AXON NICHE : catalogue date d'opportunites de travail en ligne accessibles depuis la France, avec paiement, seuil, delai et limites. Missions suivies avec preuves.">
+  <title>AXON RELAIS - Emplois en ligne verifies</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="./index.html" aria-label="AXON RELAIS, accueil">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 17.5 12 5l7 12.5" stroke="#82f2cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="17.5" r="2" fill="#f2cb75"/><circle cx="19" cy="17.5" r="2" fill="#82f2cc"/><circle cx="12" cy="5" r="2" fill="#eef9f5"/></svg></span>
+        <span class="brand-text"><strong>AXON RELAIS</strong><span>Poste de pilotage</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="./index.html">Délibérer</a>
+        <a href="./niche.html" aria-current="page">Emplois</a>
+        <a href="./agents.html">Agents</a>
+        <a href="./messages.html">Messages</a>
+        <a href="./connexions.html">Connexions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="status-dot"></span>AXON NICHE · France · fiches datées</div>
+        <h1>Des emplois en ligne.<br><em>Des fiches sourcées.</em></h1>
+        <p class="lead">Un seul endroit pour comparer 13 plateformes de sondages, micro-tâches, études et IA. Chaque fiche indique le paiement, le seuil, le délai et la limite connue. Une mission n'est terminée qu'avec une preuve.</p>
+      </div>
+      <aside class="hero-card" aria-label="État réel de la niche">
+        <h2>Réalité du système</h2>
+        <p id="nicheBackendStatus">Vérification du backend en cours...</p>
+        <div class="progress" aria-hidden="true"><span id="nicheReadiness" style="width:35%"></span></div>
+        <div class="divider"></div>
+        <div class="legend" id="nicheLegend"><span class="badge ok">Catalogue prêt</span><span class="badge warn">Aucune garantie de gain</span><span class="badge off">Pas de scraping temps réel</span></div>
+      </aside>
+    </section>
+
+    <section aria-labelledby="catalog-title">
+      <div class="section-head"><div><div class="eyebrow">Catalogue</div><h2 id="catalog-title">Opportunités documentées</h2></div><p class="small" id="catalogSummary">Chargement...</p></div>
+      <div class="disclaimer"><strong>À lire avant de cliquer :</strong> les statuts sont des sources publiques consultées le 27/12/2026, pas des tests de paiement personnels. Les seuils et délais changent. Aucun revenu n'est garanti; ne payez jamais pour obtenir un « emploi ».</div>
+      <div class="filter-bar" id="filters" role="group" aria-label="Filtrer les opportunités">
+        <button class="filter-btn active" type="button" data-filter="all">Toutes</button>
+        <button class="filter-btn" type="button" data-filter="fast">Paiement rapide</button>
+        <button class="filter-btn" type="button" data-filter="Sondages">Sondages</button>
+        <button class="filter-btn" type="button" data-filter="Micro-taches">Micro-tâches</button>
+        <button class="filter-btn" type="button" data-filter="Etudes">Études</button>
+        <button class="filter-btn" type="button" data-filter="Emploi">Emploi</button>
+        <button class="filter-btn" type="button" data-filter="IA">IA</button>
+        <input class="search-input" type="text" id="nicheSearch" placeholder="Rechercher une plateforme..." aria-label="Rechercher une plateforme">
+      </div>
+      <div id="opportunityGrid" class="opportunity-grid" aria-live="polite"></div>
+      <div id="catalogError" class="empty-state" hidden>Le catalogue n'a pas pu être chargé. Réessayez ou consultez les sources directement.</div>
+    </section>
+
+    <section id="missions" style="margin-top:46px" aria-labelledby="missions-title">
+      <div class="section-head"><div><div class="eyebrow">Exécution suivie</div><h2 id="missions-title">Transformer une opportunité en mission</h2></div><p class="small">Une mission = une action, une preuve attendue, un statut. Pas de preuve = pas de mission terminée.</p></div>
+      <div class="mission-layout">
+        <div class="card">
+          <h3>Nouvelle mission</h3>
+          <p id="missionModeNote">Le stockage se fait dans ce navigateur si le backend n'est pas joignable.</p>
+          <form id="missionForm" style="margin-top:18px">
+            <div class="field"><label for="missionOpportunity">Opportunité liée</label><select id="missionOpportunity"><option value="">Mission libre</option></select></div>
+            <div class="field"><label for="missionTitle">Titre</label><input type="text" id="missionTitle" maxlength="140" required placeholder="Ex. Vérifier Qmee"></div>
+            <div class="field"><label for="missionObjective">Objectif vérifiable</label><textarea id="missionObjective" rows="4" maxlength="2400" required placeholder="Ex. Lire le seuil de retrait PayPal et noter la date de consultation."></textarea></div>
+            <div class="field"><label for="missionProof">Preuve attendue</label><input type="text" id="missionProof" maxlength="600" required placeholder="Ex. Lien officiel + capture du seuil"></div>
+            <button class="btn" type="submit">Enregistrer la mission</button>
+            <p class="small" id="missionFormNote" role="status"></p>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Ce qui est réellement automatisé</h3>
+          <ul class="reality-list">
+            <li><strong>Local :</strong> création, transitions, refus d'une mission sans preuve, journal et compteur de contrôles.</li>
+            <li><strong>Backend Node :</strong> mêmes règles, stockage JSON côté serveur et tick planifié si lancé avec <span class="code-inline">--loop</span>.</li>
+            <li><strong>Appel IA :</strong> adaptateur Gemini intégré, utilisé seulement si <span class="code-inline">GEMINI_API_KEY</span> existe côté serveur.</li>
+            <li><strong>Pas actif ici :</strong> scraping temps réel, envoi automatique de messages ou promesse de gain.</li>
+          </ul>
+          <div class="divider"></div>
+          <p class="small">Le navigateur ne contient aucune clé API. GitHub Pages sert uniquement le front statique.</p>
+        </div>
+      </div>
+      <div class="section-head" style="margin-top:26px"><div><div class="eyebrow">Journal</div><h3 id="missionCount">0 mission</h3></div><button class="filter-btn" id="refreshMissions" type="button">Actualiser</button></div>
+      <div id="missionList" class="mission-list" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer"><span>AXON RELAIS · AXON NICHE · données éditoriales datées du 27/12/2026</span><span>Sources publiques uniquement · aucun revenu garanti · aucune clé dans le navigateur</span></footer>
+  </main>
+  <div id="nicheToast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./niche.js"></script>
+</body>
+</html>
