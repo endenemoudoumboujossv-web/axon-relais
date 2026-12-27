@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AXON AGENTS : rôles agentiques, fournisseurs, conditions d'activation et limites réelles du système 24/7 d'AXON RELAIS.">
+  <title>AXON RELAIS - Agents</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand" href="./index.html" aria-label="AXON RELAIS, accueil">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 17.5 12 5l7 12.5" stroke="#82f2cc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="17.5" r="2" fill="#f2cb75"/><circle cx="19" cy="17.5" r="2" fill="#82f2cc"/><circle cx="12" cy="5" r="2" fill="#eef9f5"/></svg></span>
+        <span class="brand-text"><strong>AXON RELAIS</strong><span>Poste de pilotage</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="./index.html">Délibérer</a>
+        <a href="./niche.html">Emplois</a>
+        <a href="./agents.html" aria-current="page">Agents</a>
+        <a href="./messages.html">Messages</a>
+        <a href="./connexions.html">Connexions</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="status-dot"></span>Système agentique · local-first · statut honnête</div>
+        <h1>Des rôles.<br><em>Pas des promesses.</em></h1>
+        <p class="lead">Chaque agent a un rôle, un fournisseur et une condition d'activation. Sans clé serveur, il reste visiblement non configuré. Le moteur local suit les missions et exige une preuve; l'IA externe n'est appelée que si elle est réellement branchée.</p>
+      </div>
+      <aside class="hero-card" aria-label="État réel du système agentique">
+        <h2>État réel</h2>
+        <p id="agentStatusLine">Vérification du backend en cours...</p>
+        <div class="progress" aria-hidden="true"><span id="agentReadiness" style="width:32%"></span></div>
+        <div class="divider"></div>
+        <div class="legend" id="agentLegend"><span class="badge ok">Moteur local</span><span class="badge warn">IA externes : clés requises</span><span class="badge off">24/7 : non hébergé ici</span></div>
+      </aside>
+    </section>
+
+    <section aria-labelledby="agents-title">
+      <div class="section-head"><div><div class="eyebrow">Registre</div><h2 id="agents-title">Rôles agentiques</h2></div><p class="small" id="agentsSummary">Chargement du registre...</p></div>
+      <div id="agentGrid" class="agent-grid" aria-live="polite"></div>
+    </section>
+
+    <section style="margin-top:42px" aria-labelledby="providers-title">
+      <div class="section-head"><div><div class="eyebrow">Fournisseurs</div><h2 id="providers-title">Ce qui est lié, ce qui ne l'est pas</h2></div><p class="small">Aucune clé n'est stockée dans le navigateur ni publiée dans le dépôt.</p></div>
+      <div id="providerGrid" class="provider-grid" aria-live="polite"></div>
+    </section>
+
+    <section style="margin-top:42px" aria-labelledby="cycle-title">
+      <div class="section-head"><div><div class="eyebrow">Cycle de travail</div><h2 id="cycle-title">Une mission, cinq portes</h2></div><p class="small">Le système peut refuser une clôture sans preuve. C'est une fonctionnalité, pas un blocage.</p></div>
+      <div class="cycle">
+        <div class="cycle-step"><strong>Reçue</strong><span>Demande claire, périmètre et opportunité liée.</span></div>
+        <div class="cycle-step"><strong>Cadrée</strong><span>Objectif mesurable et preuve attendue définis.</span></div>
+        <div class="cycle-step"><strong>En cours</strong><span>Action réalisée; le temps et le responsable restent humains.</span></div>
+        <div class="cycle-step"><strong>Vérifiée</strong><span>Le moteur local contrôle la présence d'une preuve.</span></div>
+        <div class="cycle-step"><strong>Close</strong><span>Fait avec preuve, ou bloqué avec motif explicite.</span></div>
+      </div>
+    </section>
+
+    <section style="margin-top:42px" aria-labelledby="ai-title">
+      <div class="section-head"><div><div class="eyebrow">Appel IA optionnel</div><h2 id="ai-title">Plan par Gemini, seulement si la clé serveur existe</h2></div><p class="small">Aucune clé n'est demandée dans cette page. L'adaptateur est dans le backend.</p></div>
+      <div class="grid two">
+        <div class="card">
+          <h3>Tester l'adaptateur</h3>
+          <p id="aiModeNote">Vérification de la configuration serveur...</p>
+          <div class="field" style="margin-top:16px"><label for="aiTask">Tâche à découper</label><textarea id="aiTask" rows="4" maxlength="1800" placeholder="Ex. Préparer un plan pour vérifier les conditions de Qmee sans promettre de gain."></textarea></div>
+          <button class="btn secondary" id="aiPlanBtn" type="button" disabled>Demander un plan à Gemini</button>
+          <pre class="code-block" id="aiPlanOutput" hidden></pre>
+        </div>
+        <div class="card">
+          <h3>Limites opposables</h3>
+          <ul class="reality-list">
+            <li>GitHub Pages ne fait que servir des fichiers statiques : il ne peut pas exécuter un agent en continu.</li>
+            <li>La permanence exige un backend hébergé ou une machine toujours allumée lançant <span class="code-inline">node server.mjs --loop</span>.</li>
+            <li>La boucle de suivi contrôle les missions arrivées à échéance; elle n'appelle aucune IA et n'envoie aucun message toute seule.</li>
+            <li>Les rôles fondés sur Gemini, ChatGPT, Claude, Perplexity, Grok ou Muse restent non configurés sans autorisation ou clé serveur.</li>
+            <li>Un humain reste responsable de la preuve, des données personnelles et de toute publication.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:42px" aria-labelledby="backend-title">
+      <div class="section-head"><div><div class="eyebrow">Démarrage réel</div><h2 id="backend-title">Mode local et mode boucle</h2></div><p class="small">Sans service toujours actif, aucune promesse de 24/7.</p></div>
+      <div class="card">
+        <p>Le même backend sert le site, les missions et le suivi. Le mode simple ne planifie rien. Le mode boucle contrôle périodiquement les missions en attente et écrit uniquement un journal d'horodatage.</p>
+        <pre class="code-block">node server.mjs
+# http://127.0.0.1:8788
+
+node server.mjs --loop
+# boucle de suivi toutes les 15 minutes par défaut
+# personnaliser : AXON_INTERVAL_MS=3600000 node server.mjs --loop</pre>
+        <p class="small">Variables reconnues côté serveur : GEMINI_API_KEY pour l'adaptateur Gemini. Les autres clés sont seulement détectées et signalées; aucun appel externe n'est simulé.</p>
+      </div>
+    </section>
+
+    <footer class="footer"><span>AXON RELAIS · AXON AGENTS · registre du 27/12/2026</span><span>Statut local-first · aucune clé navigateur · aucune promesse de revenu</span></footer>
+  </main>
+  <div id="agentToast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./agents.js"></script>
+</body>
+</html>
