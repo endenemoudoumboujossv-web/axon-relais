@@ -106,7 +106,7 @@ textarea{min-height:132px;resize:vertical}
 .mini ul{padding-left:18px}
 .messages-layout{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.25fr);gap:18px}
 .message-list{display:flex;flex-direction:column;gap:10px}
-.message-item{border:1px solid var(--line);border-radius:16px;background:rgba(7,20,17,.7);padding:15px;cursor:pointer;transition:.15s ease}
+.message-item{border:1px solid var(--line);border-radius:16px;background:rgba(7,20,17,.7);padding:15px;cursor:pointer;transition:.15s ease;color:var(--text);display:block}
 .message-item:hover,.message-item.active{border-color:var(--line-strong);background:rgba(16,43,36,.8)}
 .message-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.72rem;color:var(--faint);margin-bottom:5px}
 .message-item strong{font-size:.9rem}
