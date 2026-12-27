@@ -118,7 +118,51 @@
   $('#exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='aintdoc-registre.json';a.click();URL.revokeObjectURL(a.href);toast('Export JSON prêt')});
   $('#clearData').addEventListener('click',()=>{if(confirm('Effacer tout le registre local AintDoc ?')){state=blank();save();renderToday();renderMorning();renderRegister();toast('Registre effacé')}});
 
+
+  // ---- Devises monde ----
+  const GROUPS = {
+    'Afrique': [['XAF','FCFA CEMAC'],['XOF','FCFA UEMOA'],['NGN','Naira nigérian'],['ZAR','Rand sud-africain'],['KES','Shilling kényan'],['GHS','Cedi ghanéen'],['EGP','Livre égyptienne'],['MAD','Dirham marocain'],['DZD','Dinar algérien'],['TND','Dinar tunisien'],['ETB','Birr éthiopien'],['TZS','Shilling tanzanien'],['UGX','Shilling ougandais'],['RWF','Franc rwandais'],['CDF','Franc congolais'],['AOA','Kwanza angolais'],['MZN','Metical mozambicain'],['ZMW','Kwacha zambien'],['BWP','Pula botswanais'],['MUR','Roupie mauricienne'],['MGA','Ariary malgache']],
+    'Asie & Moyen-Orient': [['CNY','Yuan chinois'],['JPY','Yen japonais'],['INR','Roupie indienne'],['KRW','Won sud-coréen'],['SGD','Dollar de Singapour'],['HKD','Dollar de Hong Kong'],['TWD','Dollar taïwanais'],['THB','Baht thaïlandais'],['VND','Dong vietnamien'],['IDR','Roupie indonésienne'],['MYR','Ringgit malaisien'],['PHP','Peso philippin'],['PKR','Roupie pakistanaise'],['BDT','Taka bangladais'],['LKR','Roupie srilankaise'],['AED','Dirham des Émirats'],['SAR','Riyal saoudien'],['QAR','Riyal qatari'],['KWD','Dinar koweïtien'],['TRY','Livre turque'],['ILS','Shekel israélien']],
+    'Océanie': [['AUD','Dollar australien'],['NZD','Dollar néo-zélandais'],['FJD','Dollar fidjien'],['PGK','Kina papouane'],['WST','Tala samoan'],['TOP','Pa’anga tongan'],['VUV','Vatu vanuatuan'],['SBD','Dollar des Îles Salomon'],['XPF','Franc pacifique']],
+    'Amérique du Nord': [['USD','Dollar américain'],['CAD','Dollar canadien'],['MXN','Peso mexicain'],['GTQ','Quetzal guatémaltèque'],['HNL','Lempira hondurien'],['NIO','Córdoba nicaraguayen'],['CRC','Colón costaricien'],['PAB','Balboa panaméen'],['DOP','Peso dominicain'],['JMD','Dollar jamaïcain'],['TTD','Dollar de Trinité'],['BSD','Dollar bahaméen'],['BBD','Dollar barbadien'],['BZD','Dollar bélizien'],['CUP','Peso cubain'],['HTG','Gourde haïtienne']],
+    'Amérique du Sud': [['BRL','Real brésilien'],['ARS','Peso argentin'],['CLP','Peso chilien'],['COP','Peso colombien'],['PEN','Sol péruvien'],['UYU','Peso uruguayen'],['PYG','Guaraní paraguayen'],['BOB','Boliviano'],['VES','Bolívar vénézuélien'],['GYD','Dollar guyanais'],['SRD','Dollar surinamais']],
+    'Europe': [['EUR','Euro'],['GBP','Livre sterling'],['CHF','Franc suisse'],['SEK','Couronne suédoise'],['NOK','Couronne norvégienne'],['DKK','Couronne danoise'],['PLN','Zloty polonais'],['CZK','Couronne tchèque'],['HUF','Forint hongrois'],['RON','Leu roumain'],['BGN','Lev bulgare'],['UAH','Hryvnia ukrainienne'],['ISK','Couronne islandaise']]
+  };
+  const FXKEY='aintdoc_fx_v1';
+  let fxRates=null,fxMeta=null,fxManualRate=null;
+  function populateCurrencies(){
+    const selects=['#fxFrom','#fxTo','#eCurrency','#iCur','#dCur','#pCur'];
+    selects.forEach(sel=>{const el=$(sel);if(!el)return;const current=el.value;el.innerHTML='';Object.entries(GROUPS).forEach(([g,list])=>{const og=document.createElement('optgroup');og.label=g;list.forEach(([code,label])=>{const o=document.createElement('option');o.value=code;o.textContent=code+' — '+label;og.appendChild(o)});el.appendChild(og)});if(current&&[...el.options].some(o=>o.value===current))el.value=current;});
+    if($('#fxFrom'))$('#fxFrom').value='EUR';if($('#fxTo'))$('#fxTo').value='USD';if($('#eCurrency'))$('#eCurrency').value='XAF';if($('#iCur'))$('#iCur').value='EUR';if($('#dCur'))$('#dCur').value='XAF';if($('#pCur'))$('#pCur').value='XAF';
+  }
+  function applyRates(d,fromCache){fxRates=d.rates;fxMeta={updated:d.time_last_update_utc||d.updated||'',provider:d.provider||'cache local',count:Object.keys(d.rates).length};if(!fromCache){try{localStorage.setItem(FXKEY,JSON.stringify({rates:d.rates,meta:fxMeta,fetchedAt:Date.now()}))}catch(e){}}const s=$('#fxStatus');if(s)s.textContent='Taux du '+fxMeta.updated+' · '+fxMeta.count+' devises · source : '+fxMeta.provider+(fromCache?' (cache local)':'');convertFx();}
+  async function loadRates(force){
+    const s=$('#fxStatus');
+    if(!force){try{const raw=localStorage.getItem(FXKEY);if(raw){const c=JSON.parse(raw);if(c&&c.rates&&Date.now()-c.fetchedAt<86400000){applyRates({rates:c.rates,time_last_update_utc:c.meta.updated,provider:c.meta.provider},true);return}}}catch(e){}}
+    if(s)s.textContent='Chargement des taux en ligne…';
+    try{const r=await fetch('https://open.er-api.com/v6/latest/EUR');const d=await r.json();if(d.result!=='success'||!d.rates)throw new Error('bad');applyRates(d,false);}catch(e){if(s)s.textContent='Taux en ligne indisponibles. Utilisez le taux manuel de secours.';if(fxRates)convertFx();}
+  }
+  function convertFx(manual){
+    const amount=Number(String($('#fxAmount').value).replace(',','.'));const from=$('#fxFrom').value,to=$('#fxTo').value,proj=$('#fxProject').value.trim();
+    if(!amount||amount<=0)return $('#fxResult').textContent='Saisissez un montant positif.';
+    let rate=null,note='';
+    if(manual&&manual>0){rate=manual;note='Taux manuel saisi · conversion indicative';}
+    else if(fxRates&&fxRates[from]&&fxRates[to]){rate=fxRates[to]/fxRates[from];note='Taux du '+fxMeta.updated+' · source : '+fxMeta.provider;}
+    else return $('#fxResult').textContent='Taux indisponible. Saisissez le taux manuel ou actualisez.';
+    const out=amount*rate;
+    $('#fxResult').textContent=(proj?'PROJET : '+proj+'\n':'')+amount.toLocaleString('fr-FR')+' '+from+' = '+out.toLocaleString('fr-FR',{maximumFractionDigits:4})+' '+to+'\nTaux : 1 '+from+' = '+rate.toLocaleString('fr-FR',{maximumFractionDigits:6})+' '+to+'\n'+note+'\n\nConversion indicative, hors frais bancaires. AintDoc ne réalise aucune opération de change et ne détient aucun fonds.';
+  }
+  function initFx(){
+    populateCurrencies();
+    const f=$('#fxForm');if(f)f.addEventListener('submit',e=>{e.preventDefault();fxManualRate=null;convertFx();});
+    const r=$('#fxRefresh');if(r)r.addEventListener('click',()=>{fxManualRate=null;loadRates(true);});
+    const m=$('#fxManualBtn');if(m)m.addEventListener('click',()=>{fxManualRate=Number(String($('#fxManual').value).replace(',','.'));convertFx(fxManualRate);});
+    const c=$('#fxCopy');if(c)c.addEventListener('click',()=>copy($('#fxResult').textContent));
+    loadRates(false);
+  }
+
   // Init
+  initFx();
   renderToday();renderMorning();renderRegister();renderFolder(state.folders[state.folders.length-1]);
   // Default date labels
   const now=new Date();const local=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
