@@ -1,0 +1,155 @@
+{
+  "updatedAt": "2026-12-27",
+  "purpose": "Registre honnete des roles agentiques. Un role n'est actif que si son fournisseur est reellement joignable.",
+  "rules": [
+    "Aucune reponse d'IA externe n'est simulee.",
+    "Une mission terminee exige une preuve textuelle ou un lien verifie.",
+    "Le mode local fonctionne sans cle; il ne fait pas d'appels IA externes.",
+    "Le mode 24/7 exige un processus serveur ou un hebergeur toujours actif; GitHub Pages ne suffit pas."
+  ],
+  "providers": [
+    {
+      "id": "twin",
+      "name": "Twin",
+      "kind": "coordinateur",
+      "state": "active_whatsapp",
+      "note": "Canal WhatsApp actif; pas d'appel serveur depuis le navigateur."
+    },
+    {
+      "id": "local",
+      "name": "Moteur local",
+      "kind": "local",
+      "state": "active_local",
+      "note": "Regles deterministes et stockage JSON; aucune IA externe."
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "kind": "ia",
+      "state": "needs_key",
+      "env": "GEMINI_API_KEY",
+      "note": "Cle API cote serveur requise."
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "kind": "ia",
+      "state": "needs_key",
+      "env": "OPENAI_API_KEY",
+      "note": "Cle API OpenAI cote serveur requise."
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "kind": "ia",
+      "state": "needs_key",
+      "env": "ANTHROPIC_API_KEY",
+      "note": "Cle API Anthropic cote serveur requise."
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "kind": "ia",
+      "state": "needs_key",
+      "env": "PERPLEXITY_API_KEY",
+      "note": "Cle API Perplexity cote serveur requise."
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "kind": "ia",
+      "state": "needs_key",
+      "env": "XAI_API_KEY",
+      "note": "Cle API xAI cote serveur requise."
+    },
+    {
+      "id": "muse",
+      "name": "Muse (Meta)",
+      "kind": "ia",
+      "state": "unavailable",
+      "env": null,
+      "note": "Pas d'API publique documentee pour ce usage."
+    },
+    {
+      "id": "pinokio",
+      "name": "Pinokio",
+      "kind": "local",
+      "state": "not_linked",
+      "env": "PINOKIO_URL",
+      "note": "Installeur local; lier l'URL locale exposee si disponible."
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "kind": "local",
+      "state": "not_linked",
+      "env": "OLLAMA_URL",
+      "note": "Serveur local; lier OLLAMA_URL si disponible."
+    }
+  ],
+  "agents": [
+    {
+      "id": "orchestrateur",
+      "name": "Orchestrateur",
+      "provider": "twin",
+      "role": "Coordonne les demandes, pose les arbitrages et rend compte.",
+      "input": "Demande claire et perimetre",
+      "output": "Mission datee, responsable et critere de reussite",
+      "statusNote": "Actif via Twin WhatsApp; pas d'orchestration web sans backend."
+    },
+    {
+      "id": "scout",
+      "name": "Scout",
+      "provider": "perplexity",
+      "role": "Cherche des sources et des opportunites; ne conclut pas sans lien.",
+      "input": "Sujet et contraintes geographiques",
+      "output": "Liste de sources datees",
+      "statusNote": "Cle Perplexity requise pour l'appel automatique; lecture manuelle possible."
+    },
+    {
+      "id": "analyste",
+      "name": "Analyste",
+      "provider": "gemini",
+      "role": "Decoupe une mission en etapes verifiables et signale les inconnues.",
+      "input": "Mission et preuve attendue",
+      "output": "Plan d'etapes et limites",
+      "statusNote": "Cle Gemini requise pour l'appel automatique."
+    },
+    {
+      "id": "producteur",
+      "name": "Producteur",
+      "provider": "chatgpt",
+      "role": "Prepare un livrable: texte, script, tableau ou plan de correction.",
+      "input": "Plan valide",
+      "output": "Livrable brouillon",
+      "statusNote": "Cle OpenAI ou Anthropic requise."
+    },
+    {
+      "id": "verificateur",
+      "name": "Verificateur",
+      "provider": "local",
+      "role": "Controle la preuve, bloque les affirmations non etayees et les promesses de gain.",
+      "input": "Mission et preuve",
+      "output": "Verdict: fait, en cours ou bloque",
+      "statusNote": "Actif localement."
+    },
+    {
+      "id": "memoire",
+      "name": "Memoire",
+      "provider": "local",
+      "role": "Conserve missions, statuts, preuves et horodatage des controles.",
+      "input": "Mission mise a jour",
+      "output": "Journal persistant JSON",
+      "statusNote": "Actif localement; fichier data/state.json cote serveur."
+    },
+    {
+      "id": "garde-fou",
+      "name": "Garde-fou",
+      "provider": "local",
+      "role": "Refuse les fausses promesses, les partenariats inventes et les donnees personnelles exposees.",
+      "input": "Tout livrable ou message",
+      "output": "Alerte ou rejet motive",
+      "statusNote": "Actif localement; une revue humaine reste obligatoire."
+    }
+  ]
+}
